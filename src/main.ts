@@ -88,8 +88,8 @@ function syncRates() {
   if (chosen) state.rate = chosen.rate;
 
   $("preset").replaceChildren(
-    ...[...Map.groupBy(list, (c) => c.group)].map(([label, items]) =>
-      el("optgroup", { label }, ...items.map((c) => el("option", { value: c.id }, `${c.rate.toFixed(2)}% ${c.label}`)))),
+    ...[...new Set(list.map((c) => c.group))].map((label) => // not Map.groupBy: missing before Safari 17.4
+      el("optgroup", { label }, ...list.filter((c) => c.group === label).map((c) => el("option", { value: c.id }, `${c.rate.toFixed(2)}% ${c.label}`)))),
     el("option", { value: "custom" }, "My own rate"),
     ...(missing ? [el("option", { value: state.preset }, "Not offered at this deposit")] : []),
   );
@@ -203,7 +203,7 @@ function render() {
   ];
   $("tiles").replaceChildren(...tiles.map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, v))));
 
-  const bar = $("mobile-bar");
+  const bar = $("summary-bar");
   bar.replaceChildren(el("strong", { className: word }, `${signed(result / 12)} a month`), el("span", {}, `Positively geared: ${crossoverText(net).toLowerCase()}`));
 
   const summary = gearingSentence(net, cash, state.termYears);

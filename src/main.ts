@@ -4,8 +4,8 @@ import { DUTY_YEAR, STATES, stampDuty, type StateCode } from "./duty.ts";
 import { dollars, number, signed } from "./format.ts";
 import { choices, DEFAULT_CHOICE, type Bank, type Choice } from "./offers.ts";
 import data from "./rates.json";
+import { loadInputs, saveInputs } from "./store.ts";
 
-const STORE = "positivegear";
 type State = Inputs & {
   preset: string;
   location: StateCode;
@@ -44,17 +44,14 @@ const example = (): State => ({
   termYears: 30, ioYears: 5, rentGrowth: 3, costGrowth: 3, taxRate: 0, propertyKind: "established",
 });
 
-function load(): State {
-  const state = example();
-  try {
-    Object.assign(state, JSON.parse(localStorage.getItem(STORE) ?? "{}"));
-    if (!Array.isArray(state.costs)) state.costs = example().costs;
-  } catch { /* storage blocked or corrupt: use the example */ }
+async function load(): Promise<State> {
+  const state: State = { ...example(), ...await loadInputs() };
+  if (!Array.isArray(state.costs)) state.costs = example().costs;
   if (!(state.location in STATES)) state.location = "nsw";
   return state;
 }
 
-let state = load();
+let state = await load();
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const form = $<HTMLFormElement>("form");
@@ -249,7 +246,7 @@ function render() {
 }
 
 function update() {
-  try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* storage blocked */ }
+  saveInputs(state);
   render();
 }
 

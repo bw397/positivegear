@@ -2,7 +2,7 @@
 
 A calculator for potential Australian investment properties. Enter the price, deposit, rent, loan and running costs to see the monthly and yearly gain or loss, and the year the property becomes positively geared.
 
-It is a static site: TypeScript, bundled with Bun, no backend. Inputs are kept in the visitor's browser.
+It is a static site: TypeScript, bundled with Bun, no backend. Inputs are kept in the visitor's browser (IndexedDB).
 
 ## Develop
 

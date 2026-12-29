@@ -6,7 +6,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: "17 20 * * 1" # weekly, to pick up new RBA rates
+    - cron: "17 20 * * *" # daily, to pick up new bank and RBA rates
 
 permissions:
   contents: read
@@ -24,9 +24,9 @@ jobs:
         with:
           bun-version: 1.4.5
       - run: bun install --frozen-lockfile
-      - name: Fetch latest RBA rates
+      - name: Fetch latest bank and RBA rates
         if: github.event_name != 'pull_request'
-        run: bun run rates || echo "::warning::Could not fetch RBA rates; using the committed ones."
+        run: bun run rates || echo "::warning::Could not refresh rates; using the committed ones."
       - run: bun run typecheck
       - run: bun test
       - run: bun run build

@@ -18,7 +18,7 @@ Series ID,FIRMMCRTD
 test("uses the latest published month and the cash rate move since", () => {
   const r = buildRates(f6, f1);
   expect(r).toMatchObject({ month: "October 2026", cashRate: 4.85, cashRateChange: 0.25 });
-  expect(r.presets.map((p) => p.rate)).toEqual([6.5, 6.7, 6.6, 6.7, 7.7]);
+  expect(r.presets.map((p) => p.rate)).toEqual([6.5, 6.7]);
 });
 
 test("fails rather than guessing when the table changes", () => {

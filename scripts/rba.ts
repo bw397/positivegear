@@ -1,4 +1,4 @@
-/** Turns the RBA's published CSV tables into the rates the app shows. */
+/** Reads average investor loan rates and the cash rate from the RBA's published CSV tables. */
 
 export interface Rates {
   /** Month the lending rates cover, e.g. "October 2026". */
@@ -51,11 +51,8 @@ export function buildRates(f6: string, f1: string): Rates {
     cashRate: now.value,
     cashRateChange: Number((now.value - then.value).toFixed(2)),
     presets: [
-      { id: "pi", label: "average, principal + interest", rate: pi.value, repayment: "pi" },
-      { id: "io", label: "average, interest only", rate: latest("FLRHIFI").value, repayment: "io" },
-      { id: "variable", label: "average variable", rate: latest("FLRHIFVA").value, repayment: "pi" },
-      { id: "fixed-short", label: "average fixed, up to 3 years", rate: latest("FLRHIFFA").value, repayment: "pi" },
-      { id: "fixed-long", label: "average fixed, over 3 years", rate: latest("FLRHIFFB").value, repayment: "pi" },
+      { id: "rba:pi", label: "Principal and interest", rate: pi.value, repayment: "pi" },
+      { id: "rba:io", label: "Interest only", rate: latest("FLRHIFI").value, repayment: "io" },
     ],
   };
 }

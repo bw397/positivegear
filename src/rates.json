@@ -1,37 +1,1771 @@
 {
+ "banks": [
+  {
+   "id": "cba",
+   "name": "CommBank",
+   "checked": "2026-12-29T01:02:25.355Z",
+   "offers": [
+    {
+     "product": "Digi Home Loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 6.69,
+     "comparison": 6.71,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "Digi Home Loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 6.74,
+     "comparison": 6.76,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "Digi Home Loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 6.79,
+     "comparison": 6.81,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "Digi Home Loan",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 6.95,
+     "comparison": 6.82,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "Digi Home Loan",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 7,
+     "comparison": 6.87,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "Digi Home Loan",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 7.05,
+     "comparison": 6.92,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "5 year Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 5,
+     "rate": 6.99,
+     "comparison": 8.51,
+     "lvr": null
+    },
+    {
+     "product": "5 year Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 5,
+     "rate": 7.04,
+     "comparison": 8.54,
+     "lvr": null
+    },
+    {
+     "product": "4 year Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 4,
+     "rate": 6.94,
+     "comparison": 8.65,
+     "lvr": null
+    },
+    {
+     "product": "4 year Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 4,
+     "rate": 6.99,
+     "comparison": 8.67,
+     "lvr": null
+    },
+    {
+     "product": "1 year Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 1,
+     "rate": 6.84,
+     "comparison": 9.26,
+     "lvr": null
+    },
+    {
+     "product": "1 year Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 1,
+     "rate": 6.92,
+     "comparison": 9.26,
+     "lvr": null
+    },
+    {
+     "product": "2 year Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 2,
+     "rate": 6.87,
+     "comparison": 9.02,
+     "lvr": null
+    },
+    {
+     "product": "2 year Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 2,
+     "rate": 6.94,
+     "comparison": 9.03,
+     "lvr": null
+    },
+    {
+     "product": "3 year Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 3,
+     "rate": 6.91,
+     "comparison": 8.82,
+     "lvr": null
+    },
+    {
+     "product": "3 year Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 3,
+     "rate": 6.94,
+     "comparison": 8.83,
+     "lvr": null
+    },
+    {
+     "product": "Standard Variable Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 7.09,
+     "comparison": 7.46,
+     "lvr": {
+      "min": 60.1,
+      "max": 70
+     }
+    },
+    {
+     "product": "Standard Variable Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 7.54,
+     "comparison": 7.9,
+     "lvr": {
+      "min": 80.01,
+      "max": 90
+     }
+    },
+    {
+     "product": "Standard Variable Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 8.34,
+     "comparison": 8.7,
+     "lvr": {
+      "min": 90.01,
+      "max": 95
+     }
+    },
+    {
+     "product": "Standard Variable Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 7.8,
+     "comparison": 8,
+     "lvr": {
+      "min": 80.01,
+      "max": 90
+     }
+    }
+   ]
+  },
+  {
+   "id": "wbc",
+   "name": "Westpac",
+   "checked": "2026-12-29T01:02:25.357Z",
+   "offers": [
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 1,
+     "rate": 6.84,
+     "comparison": 7.43,
+     "lvr": {
+      "min": 0,
+      "max": 70
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 2,
+     "rate": 6.84,
+     "comparison": 7.4,
+     "lvr": {
+      "min": 0,
+      "max": 70
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 3,
+     "rate": 7.09,
+     "comparison": 7.46,
+     "lvr": {
+      "min": 0,
+      "max": 70
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 4,
+     "rate": 7.34,
+     "comparison": 7.55,
+     "lvr": {
+      "min": 0,
+      "max": 70
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 5,
+     "rate": 7.34,
+     "comparison": 7.57,
+     "lvr": {
+      "min": 0,
+      "max": 70
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 1,
+     "rate": 6.94,
+     "comparison": 7.53,
+     "lvr": {
+      "min": 70,
+      "max": 80
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 2,
+     "rate": 6.94,
+     "comparison": 7.5,
+     "lvr": {
+      "min": 70,
+      "max": 80
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 3,
+     "rate": 7.19,
+     "comparison": 7.55,
+     "lvr": {
+      "min": 70,
+      "max": 80
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 4,
+     "rate": 7.44,
+     "comparison": 7.65,
+     "lvr": {
+      "min": 70,
+      "max": 80
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 5,
+     "rate": 7.44,
+     "comparison": 7.67,
+     "lvr": {
+      "min": 70,
+      "max": 80
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 1,
+     "rate": 7.24,
+     "comparison": 7.82,
+     "lvr": {
+      "min": 80,
+      "max": 95
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 2,
+     "rate": 7.24,
+     "comparison": 7.8,
+     "lvr": {
+      "min": 80,
+      "max": 95
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 3,
+     "rate": 7.49,
+     "comparison": 7.85,
+     "lvr": {
+      "min": 80,
+      "max": 95
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 4,
+     "rate": 7.74,
+     "comparison": 7.95,
+     "lvr": {
+      "min": 80,
+      "max": 95
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": 5,
+     "rate": 7.74,
+     "comparison": 7.97,
+     "lvr": {
+      "min": 80,
+      "max": 95
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 1,
+     "rate": 6.94,
+     "comparison": 7.43,
+     "lvr": {
+      "min": 0,
+      "max": 70
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 2,
+     "rate": 6.94,
+     "comparison": 7.42,
+     "lvr": {
+      "min": 0,
+      "max": 70
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 3,
+     "rate": 7.19,
+     "comparison": 7.47,
+     "lvr": {
+      "min": 0,
+      "max": 70
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 4,
+     "rate": 7.39,
+     "comparison": 7.55,
+     "lvr": {
+      "min": 0,
+      "max": 70
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 5,
+     "rate": 7.39,
+     "comparison": 7.57,
+     "lvr": {
+      "min": 0,
+      "max": 70
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 1,
+     "rate": 7.04,
+     "comparison": 7.53,
+     "lvr": {
+      "min": 70,
+      "max": 80
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 2,
+     "rate": 7.04,
+     "comparison": 7.51,
+     "lvr": {
+      "min": 70,
+      "max": 80
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 3,
+     "rate": 7.29,
+     "comparison": 7.57,
+     "lvr": {
+      "min": 70,
+      "max": 80
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 4,
+     "rate": 7.49,
+     "comparison": 7.65,
+     "lvr": {
+      "min": 70,
+      "max": 80
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 5,
+     "rate": 7.49,
+     "comparison": 7.67,
+     "lvr": {
+      "min": 70,
+      "max": 80
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 1,
+     "rate": 7.34,
+     "comparison": 7.83,
+     "lvr": {
+      "min": 80,
+      "max": 95
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 2,
+     "rate": 7.34,
+     "comparison": 7.81,
+     "lvr": {
+      "min": 80,
+      "max": 95
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 3,
+     "rate": 7.59,
+     "comparison": 7.87,
+     "lvr": {
+      "min": 80,
+      "max": 95
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 4,
+     "rate": 7.79,
+     "comparison": 7.95,
+     "lvr": {
+      "min": 80,
+      "max": 95
+     }
+    },
+    {
+     "product": "Fixed Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": 5,
+     "rate": 7.79,
+     "comparison": 7.96,
+     "lvr": {
+      "min": 80,
+      "max": 95
+     }
+    },
+    {
+     "product": "Flexi First",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 6.64,
+     "comparison": 6.65,
+     "lvr": {
+      "min": 0,
+      "max": 70
+     }
+    },
+    {
+     "product": "Flexi First",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 6.89,
+     "comparison": 6.44,
+     "lvr": {
+      "min": 0,
+      "max": 70
+     }
+    },
+    {
+     "product": "Flexi First",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 6.74,
+     "comparison": 6.75,
+     "lvr": {
+      "min": 70,
+      "max": 80
+     }
+    },
+    {
+     "product": "Flexi First",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 6.99,
+     "comparison": 6.54,
+     "lvr": {
+      "min": 70,
+      "max": 80
+     }
+    },
+    {
+     "product": "Rocket Loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 7.49,
+     "comparison": 7.85,
+     "lvr": {
+      "min": 80,
+      "max": 95
+     }
+    },
+    {
+     "product": "Rocket Loan",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 7.75,
+     "comparison": 8,
+     "lvr": {
+      "min": 80,
+      "max": 90
+     }
+    },
+    {
+     "product": "Premium Options Home Loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 9.08,
+     "comparison": null,
+     "lvr": null
+    },
+    {
+     "product": "Premium Options Home Loan",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 9.67,
+     "comparison": null,
+     "lvr": null
+    }
+   ]
+  },
+  {
+   "id": "nab",
+   "name": "NAB",
+   "checked": "2026-12-29T01:02:25.357Z",
+   "offers": [
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 6.7,
+     "comparison": 6.83,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 6.7,
+     "comparison": 6.83,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 6.8,
+     "comparison": 6.93,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 7.49,
+     "comparison": 7.61,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 6.9,
+     "comparison": 7.4,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 6.9,
+     "comparison": 7.4,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 7,
+     "comparison": 7.55,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 7.69,
+     "comparison": 7.86,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 1,
+     "rate": 6.79,
+     "comparison": 7.63,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 1,
+     "rate": 6.79,
+     "comparison": 7.63,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 1,
+     "rate": 6.79,
+     "comparison": 7.8,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 1,
+     "rate": 6.89,
+     "comparison": 7.81,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 2,
+     "rate": 6.64,
+     "comparison": 7.52,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 2,
+     "rate": 6.64,
+     "comparison": 7.52,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 2,
+     "rate": 6.64,
+     "comparison": 7.67,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 2,
+     "rate": 6.74,
+     "comparison": 7.69,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 3,
+     "rate": 6.54,
+     "comparison": 7.4,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 3,
+     "rate": 6.54,
+     "comparison": 7.4,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 3,
+     "rate": 6.54,
+     "comparison": 7.54,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 3,
+     "rate": 6.64,
+     "comparison": 7.57,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 4,
+     "rate": 6.64,
+     "comparison": 7.35,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 4,
+     "rate": 6.64,
+     "comparison": 7.35,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 4,
+     "rate": 6.64,
+     "comparison": 7.48,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 4,
+     "rate": 6.74,
+     "comparison": 7.51,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 5,
+     "rate": 6.69,
+     "comparison": 7.31,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 5,
+     "rate": 6.69,
+     "comparison": 7.31,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 5,
+     "rate": 6.69,
+     "comparison": 7.41,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "pi",
+     "fixedYears": 5,
+     "rate": 6.79,
+     "comparison": 7.46,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 1,
+     "rate": 6.89,
+     "comparison": 7.7,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 1,
+     "rate": 6.89,
+     "comparison": 7.7,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 1,
+     "rate": 6.89,
+     "comparison": 7.88,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 1,
+     "rate": 6.99,
+     "comparison": 7.89,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 2,
+     "rate": 6.74,
+     "comparison": 7.59,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 2,
+     "rate": 6.74,
+     "comparison": 7.59,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 2,
+     "rate": 6.74,
+     "comparison": 7.74,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 2,
+     "rate": 6.84,
+     "comparison": 7.76,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 3,
+     "rate": 6.64,
+     "comparison": 7.47,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 3,
+     "rate": 6.64,
+     "comparison": 7.47,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 3,
+     "rate": 6.64,
+     "comparison": 7.61,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 3,
+     "rate": 6.74,
+     "comparison": 7.64,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 4,
+     "rate": 6.74,
+     "comparison": 7.41,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 4,
+     "rate": 6.74,
+     "comparison": 7.41,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 4,
+     "rate": 6.74,
+     "comparison": 7.53,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 4,
+     "rate": 6.84,
+     "comparison": 7.57,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 5,
+     "rate": 6.79,
+     "comparison": 7.35,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 5,
+     "rate": 6.79,
+     "comparison": 7.35,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 5,
+     "rate": 6.79,
+     "comparison": 7.46,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "NAB Tailored Home Loan",
+     "repayment": "io",
+     "fixedYears": 5,
+     "rate": 6.89,
+     "comparison": 7.51,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "NAB Base Variable Rate Home Loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 7.46,
+     "comparison": 7.46,
+     "lvr": null
+    },
+    {
+     "product": "NAB Base Variable Rate Home Loan",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 8.17,
+     "comparison": 7.78,
+     "lvr": null
+    }
+   ]
+  },
+  {
+   "id": "anz",
+   "name": "ANZ",
+   "checked": "2026-12-29T01:02:25.357Z",
+   "offers": [
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 1,
+     "rate": 7.29,
+     "comparison": 9.45,
+     "lvr": null
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 2,
+     "rate": 7.29,
+     "comparison": 9.2,
+     "lvr": null
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 3,
+     "rate": 7.34,
+     "comparison": 8.99,
+     "lvr": null
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 4,
+     "rate": 7.44,
+     "comparison": 8.83,
+     "lvr": null
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 5,
+     "rate": 7.49,
+     "comparison": 8.68,
+     "lvr": null
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 7,
+     "rate": 7.69,
+     "comparison": 8.52,
+     "lvr": null
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 10,
+     "rate": 7.69,
+     "comparison": 8.22,
+     "lvr": null
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 1,
+     "rate": 7.29,
+     "comparison": 9.45,
+     "lvr": null
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 2,
+     "rate": 7.34,
+     "comparison": 9.22,
+     "lvr": null
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 3,
+     "rate": 7.49,
+     "comparison": 9.05,
+     "lvr": null
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 4,
+     "rate": 7.54,
+     "comparison": 8.89,
+     "lvr": null
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 5,
+     "rate": 7.54,
+     "comparison": 8.73,
+     "lvr": null
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 7,
+     "rate": 7.69,
+     "comparison": 8.55,
+     "lvr": null
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 10,
+     "rate": 7.69,
+     "comparison": 8.27,
+     "lvr": null
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 1,
+     "rate": 6.84,
+     "comparison": 8.18,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 2,
+     "rate": 6.84,
+     "comparison": 8.03,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 3,
+     "rate": 6.89,
+     "comparison": 7.91,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 4,
+     "rate": 6.99,
+     "comparison": 7.83,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 5,
+     "rate": 7.04,
+     "comparison": 7.75,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 7,
+     "rate": 7.24,
+     "comparison": 7.7,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 10,
+     "rate": 7.24,
+     "comparison": 7.53,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 1,
+     "rate": 6.84,
+     "comparison": 8.18,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 2,
+     "rate": 6.89,
+     "comparison": 8.04,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 3,
+     "rate": 7.04,
+     "comparison": 7.96,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 4,
+     "rate": 7.09,
+     "comparison": 7.87,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 5,
+     "rate": 7.09,
+     "comparison": 7.79,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 7,
+     "rate": 7.24,
+     "comparison": 7.72,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 10,
+     "rate": 7.24,
+     "comparison": 7.57,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 1,
+     "rate": 7.29,
+     "comparison": 8.4,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 2,
+     "rate": 7.29,
+     "comparison": 8.28,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 3,
+     "rate": 7.34,
+     "comparison": 8.18,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 4,
+     "rate": 7.44,
+     "comparison": 8.12,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 5,
+     "rate": 7.49,
+     "comparison": 8.06,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 7,
+     "rate": 7.69,
+     "comparison": 8.04,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "pi",
+     "fixedYears": 10,
+     "rate": 7.69,
+     "comparison": 7.91,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 1,
+     "rate": 7.29,
+     "comparison": 8.4,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 2,
+     "rate": 7.34,
+     "comparison": 8.29,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 3,
+     "rate": 7.49,
+     "comparison": 8.23,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 4,
+     "rate": 7.54,
+     "comparison": 8.16,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 5,
+     "rate": 7.54,
+     "comparison": 8.09,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 7,
+     "rate": 7.69,
+     "comparison": 8.06,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Fixed Rate home loan",
+     "repayment": "io",
+     "fixedYears": 10,
+     "rate": 7.69,
+     "comparison": 7.94,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Simplicity PLUS",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 8.49,
+     "comparison": 8.49,
+     "lvr": {
+      "min": 90.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Simplicity PLUS",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 7.99,
+     "comparison": 7.99,
+     "lvr": {
+      "min": 80.01,
+      "max": 90
+     }
+    },
+    {
+     "product": "ANZ Simplicity PLUS",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 7.29,
+     "comparison": 7.29,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Simplicity PLUS",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 7.19,
+     "comparison": 7.19,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "ANZ Simplicity PLUS",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 7.14,
+     "comparison": 7.14,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "ANZ Simplicity PLUS",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 8.48,
+     "comparison": 8.49,
+     "lvr": {
+      "min": 90.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Simplicity PLUS",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 8.29,
+     "comparison": 8.13,
+     "lvr": {
+      "min": 80.01,
+      "max": 90
+     }
+    },
+    {
+     "product": "ANZ Simplicity PLUS",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 7.69,
+     "comparison": 7.47,
+     "lvr": {
+      "min": 70.01,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Simplicity PLUS",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 7.59,
+     "comparison": 7.37,
+     "lvr": {
+      "min": 60.01,
+      "max": 70
+     }
+    },
+    {
+     "product": "ANZ Simplicity PLUS",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 7.54,
+     "comparison": 7.32,
+     "lvr": {
+      "min": 0,
+      "max": 60
+     }
+    },
+    {
+     "product": "ANZ Standard Variable home loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 8.34,
+     "comparison": 8.34,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Standard Variable home loan",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 8.59,
+     "comparison": 8.46,
+     "lvr": {
+      "min": 0,
+      "max": 80
+     }
+    },
+    {
+     "product": "ANZ Standard Variable home loan",
+     "repayment": "pi",
+     "fixedYears": null,
+     "rate": 8.54,
+     "comparison": 8.54,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    },
+    {
+     "product": "ANZ Standard Variable home loan",
+     "repayment": "io",
+     "fixedYears": null,
+     "rate": 8.79,
+     "comparison": 8.66,
+     "lvr": {
+      "min": 80.01,
+      "max": null
+     }
+    }
+   ]
+  }
+ ],
+ "rba": {
   "month": "October 2026",
   "cashRate": 4.85,
   "cashRateChange": 0.25,
   "presets": [
-    {
-      "id": "pi",
-      "label": "average, principal + interest",
-      "rate": 6.5,
-      "repayment": "pi"
-    },
-    {
-      "id": "io",
-      "label": "average, interest only",
-      "rate": 6.7,
-      "repayment": "io"
-    },
-    {
-      "id": "variable",
-      "label": "average variable",
-      "rate": 6.6,
-      "repayment": "pi"
-    },
-    {
-      "id": "fixed-short",
-      "label": "average fixed, up to 3 years",
-      "rate": 6.7,
-      "repayment": "pi"
-    },
-    {
-      "id": "fixed-long",
-      "label": "average fixed, over 3 years",
-      "rate": 7.7,
-      "repayment": "pi"
-    }
+   {
+    "id": "rba:pi",
+    "label": "Principal and interest",
+    "rate": 6.5,
+    "repayment": "pi"
+   },
+   {
+    "id": "rba:io",
+    "label": "Interest only",
+    "rate": 6.7,
+    "repayment": "io"
+   }
   ]
+ }
 }

@@ -12,14 +12,14 @@ bun run dev        # local server
 bun test
 bun run typecheck
 bun run build      # writes dist/
-bun run rates      # refreshes src/rates.json from the RBA
+bun run rates      # refreshes src/rates.json from the banks and the RBA
 ```
 
 ## Deploy
 
 In the repository's **Settings > Pages**, set **Source** to **GitHub Actions**. Every push to `main` then tests, builds and deploys the site.
 
-The workflow also runs weekly to pick up new RBA rates. If the RBA can't be reached, it uses the committed `src/rates.json`. GitHub pauses scheduled workflows after 60 days without repository activity; re-enable them in the Actions tab.
+The workflow also runs daily to pick up new rates. If a bank or the RBA can't be reached, it uses that source's figures from the committed `src/rates.json`, with their original date. GitHub pauses scheduled workflows after 60 days without repository activity; re-enable them in the Actions tab.
 
 ## How it calculates
 
@@ -29,6 +29,9 @@ The workflow also runs weekly to pick up new RBA rates. If the RBA can't be reac
 - **Tax** is optional and uses one marginal rate. Established homes follow the rules for purchases after 12 May 2026: losses carry forward instead of reducing tax on other income. Those rules start on 1 July 2027, but the model applies them from year one. Eligible new builds deduct losses immediately.
 - Not included: stamp duty and other buying costs, lenders mortgage insurance, depreciation, capital growth and capital gains tax.
 
-Default rates are RBA averages for new investor loans (statistical table F6), and the cash rate is from table F1.
+## Where the rates come from
+
+- **CommBank, Westpac, NAB and ANZ:** their public Consumer Data Right product APIs. The app shows each bank's lowest advertised investor rate for the visitor's loan-to-value ratio, and defaults to the average of the four. Special purpose loans, such as green upgrades and bridging, are left out.
+- **RBA:** average rates on new investor loans across all lenders (table F6) and the cash rate (table F1).
 
 Estimates only, not financial or tax advice.

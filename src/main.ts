@@ -1,12 +1,28 @@
 import { breakEvenRent, crossover, loanAmount, project, type Cost, type Crossover, type Frequency, type Inputs, type Repayment } from "./calc.ts";
 import { drawChart } from "./chart.ts";
 import { dollars, number, signed } from "./format.ts";
-import rates from "./rates.json";
+import { choices, DEFAULT_CHOICE, type Bank, type Choice } from "./offers.ts";
+import data from "./rates.json";
 
 const STORE = "positivegear";
 type State = Inputs & { preset: string };
 
-const first = rates.presets[0]!;
+const banks = data.banks as Bank[];
+const { rba } = data;
+
+const lvrOf = (s: Pick<Inputs, "price" | "deposit">) => (s.price > 0 ? (loanAmount(s) / s.price) * 100 : 0);
+
+/** Bank rates depend on the deposit, so this list is rebuilt whenever the loan-to-value ratio changes. */
+function rateChoices(): Choice[] {
+  const moved = rba.cashRateChange;
+  const note = `Average for new investor loans in ${rba.month}, published by the RBA.` +
+    (moved ? ` The cash rate has gone ${moved > 0 ? "up" : "down"} ${Math.abs(moved).toFixed(2)} points since then.` : "");
+  return [
+    ...choices(banks, lvrOf(state)),
+    ...rba.presets.map((p) => ({ ...p, repayment: p.repayment as Repayment, group: `All lenders, ${rba.month} (RBA)`, note })),
+  ];
+}
+
 const example = (): State => ({
   price: 650_000, deposit: 130_000, weeklyRent: 650, vacancyWeeks: 2, managementPct: 7,
   costs: [
@@ -17,7 +33,7 @@ const example = (): State => ({
     { name: "Repairs and maintenance", amount: 1500, frequency: "year" },
     { name: "Land tax", amount: 0, frequency: "year" },
   ],
-  preset: first.id, rate: first.rate, repayment: first.repayment as Repayment,
+  preset: DEFAULT_CHOICE, rate: rba.presets[0]!.rate, repayment: "pi",
   termYears: 30, ioYears: 5, rentGrowth: 3, costGrowth: 3, taxRate: 0, propertyKind: "established",
 });
 
@@ -27,10 +43,6 @@ function load(): State {
     Object.assign(state, JSON.parse(localStorage.getItem(STORE) ?? "{}"));
     if (!Array.isArray(state.costs)) state.costs = example().costs;
   } catch { /* storage blocked or corrupt: use the example */ }
-  // A saved preset follows the published rate, so returning visitors see current figures.
-  const preset = rates.presets.find((p) => p.id === state.preset);
-  if (preset) state.rate = preset.rate;
-  else state.preset = "custom";
   return state;
 }
 
@@ -58,7 +70,28 @@ function readNumber(input: HTMLInputElement): number {
 
 const FIELDS = ["price", "deposit", "weeklyRent", "rate", "repayment", "termYears", "ioYears", "vacancyWeeks", "managementPct", "rentGrowth", "costGrowth", "taxRate", "propertyKind", "preset"] as const;
 
+/** Rebuild the rate list for the current deposit, and keep the chosen rate in step with it. */
+function syncRates() {
+  const list = rateChoices();
+  const chosen = list.find((c) => c.id === state.preset);
+  // If a bank has no rate at this deposit, remember the choice and keep the last rate:
+  // the visitor may only be part way through typing.
+  const missing = !chosen && state.preset !== "custom";
+  if (chosen) state.rate = chosen.rate;
+
+  $("preset").replaceChildren(
+    ...[...Map.groupBy(list, (c) => c.group)].map(([label, items]) =>
+      el("optgroup", { label }, ...items.map((c) => el("option", { value: c.id }, `${c.rate.toFixed(2)}% ${c.label}`)))),
+    el("option", { value: "custom" }, "My own rate"),
+    ...(missing ? [el("option", { value: state.preset }, "Not offered at this deposit")] : []),
+  );
+  control("preset").value = state.preset;
+  if (document.activeElement !== control("rate")) control("rate").value = String(state.rate);
+  $("rate-hint").textContent = (chosen?.note ?? (missing ? `That bank doesn't advertise this loan for a deposit this small. Still using ${state.rate.toFixed(2)}%.` : "Using your own rate.")) + ` The RBA cash rate is ${rba.cashRate.toFixed(2)}%.`;
+}
+
 function fillForm() {
+  syncRates();
   for (const name of FIELDS) {
     const c = control(name);
     const v = state[name];
@@ -115,14 +148,10 @@ function gearingSentence(net: Crossover, cash: Crossover, term: number): string 
 
 function render() {
   const loan = loanAmount(state);
-  const lvr = state.price > 0 ? (loan / state.price) * 100 : 0;
+  const lvr = lvrOf(state);
   $("loan-hint").textContent = `You would borrow ${dollars(loan)}, which is ${lvr.toFixed(0)}% of the price.` +
     (lvr > 80 ? " Above 80%, lenders usually charge mortgage insurance, which is not included here." : "");
   $("io-field").hidden = state.repayment !== "io";
-  const moved = rates.cashRateChange;
-  $("rate-hint").textContent = `Averages are for new investor loans in ${rates.month}, published by the RBA. The cash rate is now ${rates.cashRate.toFixed(2)}%` +
-    (moved ? `, ${moved > 0 ? "up" : "down"} ${Math.abs(moved).toFixed(2)} points since then, so current offers may be ${moved > 0 ? "higher" : "lower"}.` : ".") +
-    " Enter your lender's rate if you have one.";
   $("tax-hint").textContent = state.propertyKind === "new"
     ? "Eligible new builds can still deduct a rental loss from your other income. Rates include the 2% Medicare levy."
     : "For established homes bought after 12 May 2026, rental losses can't be deducted from wages from 1 July 2027. This estimate applies that from the start: losses carry forward and reduce tax on later rental profit. Rates include the 2% Medicare levy.";
@@ -189,21 +218,19 @@ form.addEventListener("input", (e) => {
   if (!FIELDS.includes(name)) return; // cost rows handle themselves
   if (name === "preset") {
     state.preset = c.value;
-    const preset = rates.presets.find((p) => p.id === c.value);
-    if (preset) {
-      state.rate = preset.rate;
-      state.repayment = preset.repayment as Repayment;
-      control("rate").value = String(state.rate);
-      control("repayment").value = state.repayment;
-    }
+    const chosen = rateChoices().find((p) => p.id === c.value);
+    if (chosen) control("repayment").value = state.repayment = chosen.repayment;
   } else if (name === "repayment" || name === "propertyKind") {
     Object.assign(state, { [name]: c.value });
+    // Move to the same lender's rate for the new repayment type.
+    if (name === "repayment") state.preset = state.preset.replace(/:(pi|io)$/, `:${c.value}`);
   } else if (name === "taxRate") {
     state.taxRate = Number(c.value);
   } else {
     state[name] = "money" in c.dataset ? parseMoney(c.value) : readNumber(c as HTMLInputElement);
-    if (name === "rate") control("preset").value = state.preset = "custom";
+    if (name === "rate") state.preset = "custom";
   }
+  if (["preset", "rate", "repayment", "price", "deposit"].includes(name)) syncRates();
   update();
 });
 
@@ -224,10 +251,6 @@ $("add-cost").onclick = () => {
 $("reset").onclick = () => { state = example(); fillForm(); update(); };
 
 for (const input of form.querySelectorAll<HTMLInputElement>("[data-money]")) input.inputMode = "decimal";
-$("preset").append(
-  ...rates.presets.map((p) => el("option", { value: p.id }, `${p.rate.toFixed(2)}% ${p.label}`)),
-  el("option", { value: "custom" }, "My own rate"),
-);
 fillForm();
 render();
 

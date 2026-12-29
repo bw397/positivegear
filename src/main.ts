@@ -1,4 +1,4 @@
-import { breakEvenRent, crossover, loanAmount, project, type Cost, type Crossover, type Frequency, type Inputs, type Repayment } from "./calc.ts";
+import { breakEvenRent, crossover, loanAmount, project, type Cost, type Crossover, type Frequency, type Inputs, type Repayment, type YearResult } from "./calc.ts";
 import { drawChart } from "./chart.ts";
 import { DUTY_YEAR, STATES, stampDuty, type StateCode } from "./duty.ts";
 import { dollars, number, signed } from "./format.ts";
@@ -166,6 +166,20 @@ function gearingSentence(net: Crossover, cash: Crossover, term: number): string 
   return geared + pocket;
 }
 
+/** Say why the two headline figures differ, so a positively geared loss-in-pocket isn't a puzzle. */
+function explain(y1: YearResult, result: number, withTax: boolean): string {
+  const month = (v: number) => dollars(Math.abs(v) / 12);
+  const principal = Math.round(y1.principal) > 0
+    ? ` Your repayments also include ${month(y1.principal)} a month of principal, which pays down the loan.` : "";
+  const tax = withTax && Math.round(y1.tax) !== 0
+    ? ` Tax ${y1.tax > 0 ? "gives back" : "takes"} about ${month(y1.tax)} a month.` : "";
+  const start = Math.round(y1.net) >= 0
+    ? "The rent covers your running costs and interest."
+    : `The rent falls ${month(y1.net)} a month short of your running costs and interest.`;
+  const end = Math.round(result) < 0 ? ` You would put in ${month(result)} a month yourself.` : ` You would have ${month(result)} a month left over.`;
+  return start + principal + tax + end;
+}
+
 function render() {
   const loan = loanAmount(state);
   const lvr = lvrOf(state);
@@ -182,14 +196,20 @@ function render() {
   const cash = crossover(years.map((y) => y.cashFlow));
   const withTax = state.taxRate > 0;
   const result = withTax ? y1.afterTax : y1.cashFlow;
-  const basis = withTax ? "after tax" : "before tax";
-  const word = Math.round(result) < 0 ? "loss" : "gain";
+  const tone = (v: number) => (Math.round(v) < 0 ? "loss" : "gain");
+  const figure = (id: string, yearly: number) => {
+    const month = $(`${id}-month`);
+    month.textContent = signed(yearly / 12);
+    month.className = tone(yearly);
+    $(`${id}-year`).textContent = `${signed(yearly)} a year`;
+  };
 
-  $("hero-label").textContent = `First year ${word}, ${basis}`;
-  const hero = $("hero-month");
-  hero.textContent = signed(result / 12);
-  hero.className = word;
-  $("hero-year").textContent = `${signed(result)} a year`;
+  const geared = Math.round(y1.net) >= 0;
+  $("status").textContent = geared ? "Positively geared in the first year" : "Negatively geared in the first year";
+  figure("net", y1.net);
+  figure("cash", result);
+  $("cash-label").textContent = `Your cash after loan principal${withTax ? " and tax" : ""}`;
+  $("explain").textContent = explain(y1, result, withTax);
 
   const rent = breakEvenRent(state, "net");
   const cashRent = breakEvenRent(state, "cashFlow");
@@ -198,13 +218,14 @@ function render() {
     ["Including stamp duty of", dollars(state.stampDuty)],
     ["Becomes positively geared", crossoverText(net)],
     ["Becomes cash flow positive", crossoverText(cash)],
-    ["Rent to be positively geared now", rent === null ? "Not possible" : `${dollars(Math.ceil(rent))} a week`],
-    ["Rent to cover everything now", cashRent === null ? "Not possible" : `${dollars(Math.ceil(cashRent))} a week`],
+    ["Rent needed to be positively geared", rent === null ? "Not possible" : `${dollars(Math.ceil(rent))} a week`],
+    ["Rent needed to cover principal too", cashRent === null ? "Not possible" : `${dollars(Math.ceil(cashRent))} a week`],
   ];
   $("tiles").replaceChildren(...tiles.map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, v))));
 
   const bar = $("summary-bar");
-  bar.replaceChildren(el("strong", { className: word }, `${signed(result / 12)} a month`), el("span", {}, `Positively geared: ${crossoverText(net).toLowerCase()}`));
+  const part = (label: string, v: number) => el("span", {}, `${label} `, el("strong", { className: tone(v) }, signed(v / 12)));
+  bar.replaceChildren(part("Gearing", y1.net), part(withTax ? "After principal and tax" : "After principal", result), el("span", {}, "a month"));
 
   const summary = gearingSentence(net, cash, state.termYears);
   $("chart-summary").textContent = summary;

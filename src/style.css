@@ -48,8 +48,12 @@ button { min-height: 42px; padding: 0 14px; background: none; border: 1px solid 
 button:hover { background: var(--grid); }
 .remove { padding: 0; border-color: transparent; color: var(--muted); font-size: 1.25rem; }
 
-.headline h2 { color: var(--muted); font-weight: 500; }
+.headline h2 { font-size: 1.35rem; }
+.heroes { display: flex; flex-wrap: wrap; gap: 16px 48px; margin-top: 14px; }
+.heroes h3 { margin: 0; color: var(--muted); font-size: .9375rem; font-weight: 500; }
+.explain { margin: 14px 0 0; }
 .hero { margin: 4px 0 0; font-size: 3.25rem; font-weight: 650; line-height: 1.1; letter-spacing: -.03em; }
+.hero.second { font-size: 2rem; line-height: 1.79; }
 .hero small { font-size: 1.05rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
 .hero-sub { margin: 4px 0 0; font-size: 1.25rem; }
 .gain { color: var(--gain); }
@@ -95,4 +99,4 @@ thead th { color: var(--muted); font-size: .8125rem; font-weight: 500; }
   header, main { padding-inline: 14px; }
   #summary-bar { justify-content: space-between; column-gap: 12px; }
 }
-@media (max-width: 480px) { .hero { font-size: 2.75rem; } }
+@media (max-width: 480px) { .hero { font-size: 2.75rem; } .hero.second { line-height: 1.2; } #summary-bar { font-size: .8125rem; } #summary-bar strong { font-size: 1rem; } }

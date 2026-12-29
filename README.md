@@ -27,7 +27,8 @@ The workflow also runs daily to pick up new rates. If a bank or the RBA can't be
 - **Cash flow** also subtracts loan principal.
 - Rent and costs grow once a year. The interest rate is constant for the whole loan.
 - **Tax** is optional and uses one marginal rate. Established homes follow the rules for purchases after 12 May 2026: losses carry forward instead of reducing tax on other income. Those rules start on 1 July 2027, but the model applies them from year one. Eligible new builds deduct losses immediately.
-- Not included: stamp duty and other buying costs, lenders mortgage insurance, depreciation, capital growth and capital gains tax.
+- **Stamp duty** is estimated at investor rates for each state and territory (`src/duty.ts`, 2026-27 rates; review each July). It is a one-off, so it adds to the cash needed upfront and not to the yearly result.
+- Not included: other buying costs, lenders mortgage insurance, depreciation, capital growth and capital gains tax.
 
 ## Where the rates come from
 

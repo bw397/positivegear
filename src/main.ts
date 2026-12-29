@@ -1,11 +1,18 @@
 import { breakEvenRent, crossover, loanAmount, project, type Cost, type Crossover, type Frequency, type Inputs, type Repayment } from "./calc.ts";
 import { drawChart } from "./chart.ts";
+import { DUTY_YEAR, STATES, stampDuty, type StateCode } from "./duty.ts";
 import { dollars, number, signed } from "./format.ts";
 import { choices, DEFAULT_CHOICE, type Bank, type Choice } from "./offers.ts";
 import data from "./rates.json";
 
 const STORE = "positivegear";
-type State = Inputs & { preset: string };
+type State = Inputs & {
+  preset: string;
+  location: StateCode;
+  stampDuty: number;
+  /** True once the visitor types their own figure; choosing a state goes back to the estimate. */
+  ownDuty: boolean;
+};
 
 const banks = data.banks as Bank[];
 const { rba } = data;
@@ -24,7 +31,7 @@ function rateChoices(): Choice[] {
 }
 
 const example = (): State => ({
-  price: 650_000, deposit: 130_000, weeklyRent: 650, vacancyWeeks: 2, managementPct: 7,
+  price: 650_000, deposit: 130_000, location: "nsw", stampDuty: 0, ownDuty: false, weeklyRent: 650, vacancyWeeks: 2, managementPct: 7,
   costs: [
     { name: "Council rates", amount: 450, frequency: "quarter" },
     { name: "Water and utilities", amount: 250, frequency: "quarter" },
@@ -43,6 +50,7 @@ function load(): State {
     Object.assign(state, JSON.parse(localStorage.getItem(STORE) ?? "{}"));
     if (!Array.isArray(state.costs)) state.costs = example().costs;
   } catch { /* storage blocked or corrupt: use the example */ }
+  if (!(state.location in STATES)) state.location = "nsw";
   return state;
 }
 
@@ -68,7 +76,7 @@ function readNumber(input: HTMLInputElement): number {
   return input.step === "1" ? Math.round(v) : v;
 }
 
-const FIELDS = ["price", "deposit", "weeklyRent", "rate", "repayment", "termYears", "ioYears", "vacancyWeeks", "managementPct", "rentGrowth", "costGrowth", "taxRate", "propertyKind", "preset"] as const;
+const FIELDS = ["price", "deposit", "weeklyRent", "rate", "repayment", "termYears", "ioYears", "vacancyWeeks", "managementPct", "rentGrowth", "costGrowth", "taxRate", "propertyKind", "preset", "location", "stampDuty"] as const;
 
 /** Rebuild the rate list for the current deposit, and keep the chosen rate in step with it. */
 function syncRates() {
@@ -90,8 +98,20 @@ function syncRates() {
   $("rate-hint").textContent = (chosen?.note ?? (missing ? `That bank doesn't advertise this loan for a deposit this small. Still using ${state.rate.toFixed(2)}%.` : "Using your own rate.")) + ` The RBA cash rate is ${rba.cashRate.toFixed(2)}%.`;
 }
 
+function syncDuty() {
+  if (!state.ownDuty) {
+    state.stampDuty = stampDuty(state.location, state.price);
+    control("stampDuty").value = showMoney(state.stampDuty);
+  }
+  const { name } = STATES[state.location];
+  $("duty-hint").textContent = state.ownDuty
+    ? `Using your own figure. The estimate for ${name} is ${dollars(stampDuty(state.location, state.price))}; clear the box to go back to it.`
+    : `Estimated from the ${DUTY_YEAR} investor rates for ${name}. Foreign buyer surcharges and off-the-plan concessions are not included.`;
+}
+
 function fillForm() {
   syncRates();
+  syncDuty();
   for (const name of FIELDS) {
     const c = control(name);
     const v = state[name];
@@ -174,6 +194,8 @@ function render() {
   const rent = breakEvenRent(state, "net");
   const cashRent = breakEvenRent(state, "cashFlow");
   const tiles: [string, string][] = [
+    ["Cash needed upfront", dollars(Math.min(state.deposit, state.price) + state.stampDuty)],
+    ["Including stamp duty of", dollars(state.stampDuty)],
     ["Becomes positively geared", crossoverText(net)],
     ["Becomes cash flow positive", crossoverText(cash)],
     ["Rent to be positively geared now", rent === null ? "Not possible" : `${dollars(Math.ceil(rent))} a week`],
@@ -224,6 +246,12 @@ form.addEventListener("input", (e) => {
     Object.assign(state, { [name]: c.value });
     // Move to the same lender's rate for the new repayment type.
     if (name === "repayment") state.preset = state.preset.replace(/:(pi|io)$/, `:${c.value}`);
+  } else if (name === "location") {
+    state.location = c.value as StateCode;
+    state.ownDuty = false;
+  } else if (name === "stampDuty") {
+    state.ownDuty = c.value.trim() !== "";
+    state.stampDuty = parseMoney(c.value);
   } else if (name === "taxRate") {
     state.taxRate = Number(c.value);
   } else {
@@ -231,6 +259,12 @@ form.addEventListener("input", (e) => {
     if (name === "rate") state.preset = "custom";
   }
   if (["preset", "rate", "repayment", "price", "deposit"].includes(name)) syncRates();
+  if (name === "price" || name === "location") syncDuty();
+  if (name === "stampDuty") {
+    const typed = c.value;
+    syncDuty();
+    c.value = typed; // don't refill the box while it is being edited
+  }
   update();
 });
 
@@ -251,6 +285,7 @@ $("add-cost").onclick = () => {
 $("reset").onclick = () => { state = example(); fillForm(); update(); };
 
 for (const input of form.querySelectorAll<HTMLInputElement>("[data-money]")) input.inputMode = "decimal";
+$("location").append(...Object.entries(STATES).map(([value, s]) => el("option", { value }, s.name)));
 fillForm();
 render();
 

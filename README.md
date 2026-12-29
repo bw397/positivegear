@@ -29,6 +29,7 @@ The workflow also runs daily to pick up new rates. If a bank or the RBA can't be
 - **Tax** is optional and uses one marginal rate. Established homes follow the rules for purchases after 12 May 2026: losses carry forward instead of reducing tax on other income. Those rules start on 1 July 2027, but the model applies them from year one. Eligible new builds deduct losses immediately.
 - **Total cash** pays stamp duty, conveyancing and registration first. What is left is the deposit, and the loan covers the rest of the price.
 - **Stamp duty** is estimated at investor rates for each state and territory (`src/duty.ts`, 2026-27 rates; review each July).
+- **Registration fees** are each registry's 2026-27 fees for the transfer and one mortgage (`src/registration.ts`; review each July). Conveyancing is a separate field, $1,500 unless changed.
 - Not included: inspections and loan fees, lenders mortgage insurance, depreciation, capital growth and capital gains tax.
 
 ## Where the rates come from

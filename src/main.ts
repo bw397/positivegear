@@ -3,12 +3,16 @@ import { drawChart } from "./chart.ts";
 import { DUTY_YEAR, STATES, stampDuty, type StateCode } from "./duty.ts";
 import { dollars, number, signed } from "./format.ts";
 import { choices, DEFAULT_CHOICE, type Bank, type Choice } from "./offers.ts";
+import { registrationFees } from "./registration.ts";
 import data from "./rates.json";
 import { deleteSaved, listSaved, loadInputs, putSaved, savedKey, saveInputs, type SavedProperty } from "./store.ts";
 
 type State = Inputs & {
   // Note: here `deposit` is the visitor's total cash. model() works out the actual deposit.
   conveyancing: number;
+  registration: number;
+  /** As ownDuty, for registration fees. */
+  ownRegistration: boolean;
   preset: string;
   location: StateCode;
   stampDuty: number;
@@ -19,7 +23,7 @@ type State = Inputs & {
 const banks = data.banks as Bank[];
 const { rba } = data;
 
-const cashSplit = (s: State) => splitCash(s.deposit, s.stampDuty + s.conveyancing, s.price);
+const cashSplit = (s: State) => splitCash(s.deposit, s.stampDuty + s.conveyancing + s.registration, s.price);
 /** What the calculator works on: the same inputs, with the deposit left after upfront costs. */
 const model = (s: State): Inputs => ({ ...s, deposit: cashSplit(s).deposit });
 const lvrOf = (s: State) => (s.price > 0 ? (loanAmount(model(s)) / s.price) * 100 : 0);
@@ -36,7 +40,7 @@ function rateChoices(state: State): Choice[] {
 }
 
 const example = (): State => ({
-  price: 650_000, deposit: 155_000, conveyancing: 1500, location: "nsw", stampDuty: 0, ownDuty: false, weeklyRent: 650, vacancyWeeks: 2, managementPct: 7,
+  price: 650_000, deposit: 156_000, conveyancing: 1500, registration: 0, ownRegistration: false, location: "nsw", stampDuty: 0, ownDuty: false, weeklyRent: 650, vacancyWeeks: 2, managementPct: 7,
   costs: [
     { name: "Council rates", amount: 450, frequency: "quarter" },
     { name: "Water and utilities", amount: 250, frequency: "quarter" },
@@ -49,12 +53,18 @@ const example = (): State => ({
   termYears: 30, ioYears: 5, rentGrowth: 3, costGrowth: 3, taxRate: 0, propertyKind: "established",
 });
 
+/** Refresh the upfront costs the visitor hasn't typed in themselves. */
+function estimate(s: State) {
+  if (!s.ownDuty) s.stampDuty = stampDuty(s.location, s.price);
+  if (!s.ownRegistration) s.registration = registrationFees(s.location, s.price);
+}
+
 /** Turn stored inputs back into a full state, filling in anything an older version didn't save. */
 function restore(inputs: unknown): State {
   const state: State = { ...example(), ...structuredClone(inputs ?? {}) as object };
   if (!Array.isArray(state.costs)) state.costs = example().costs;
   if (!(state.location in STATES)) state.location = "nsw";
-  if (!state.ownDuty) state.stampDuty = stampDuty(state.location, state.price);
+  estimate(state);
   return state;
 }
 
@@ -80,7 +90,7 @@ function readNumber(input: HTMLInputElement): number {
   return input.step === "1" ? Math.round(v) : v;
 }
 
-const FIELDS = ["price", "deposit", "weeklyRent", "rate", "repayment", "termYears", "ioYears", "vacancyWeeks", "managementPct", "rentGrowth", "costGrowth", "taxRate", "propertyKind", "preset", "location", "stampDuty", "conveyancing"] as const;
+const FIELDS = ["price", "deposit", "weeklyRent", "rate", "repayment", "termYears", "ioYears", "vacancyWeeks", "managementPct", "rentGrowth", "costGrowth", "taxRate", "propertyKind", "preset", "location", "stampDuty", "conveyancing", "registration"] as const;
 
 /** Rebuild the rate list for the current deposit, and keep the chosen rate in step with it. */
 function syncRates() {
@@ -102,19 +112,22 @@ function syncRates() {
   $("rate-hint").textContent = (chosen?.note ?? (missing ? `That bank doesn't advertise this loan for a deposit this small. Still using ${state.rate.toFixed(2)}%.` : "Using your own rate.")) + ` The RBA cash rate is ${rba.cashRate.toFixed(2)}%.`;
 }
 
-function syncDuty() {
-  if (!state.ownDuty) {
-    state.stampDuty = stampDuty(state.location, state.price);
-    control("stampDuty").value = showMoney(state.stampDuty);
-  }
+function syncUpfront() {
+  estimate(state);
+  for (const field of ["stampDuty", "registration"] as const)
+    if (document.activeElement !== control(field)) control(field).value = showMoney(state[field]); // don't refill a box being edited
   const { name } = STATES[state.location];
   $("duty-hint").textContent = state.ownDuty
     ? `Using your own figure. The estimate for ${name} is ${dollars(stampDuty(state.location, state.price))}; clear the box to go back to it.`
     : `Estimated from the ${DUTY_YEAR} investor rates for ${name}. Foreign buyer surcharges and off-the-plan concessions are not included.`;
+  const fees = dollars(registrationFees(state.location, state.price));
+  $("registration-hint").textContent = state.ownRegistration
+    ? `Using your own registration figure. The estimate for ${name} is ${fees}; clear the box to go back to it.`
+    : `Registration is estimated from ${DUTY_YEAR} government fees for the transfer and one mortgage in ${name}.`;
 }
 
 function fillForm() {
-  syncDuty(); // first: duty changes the deposit, which changes the rate
+  syncUpfront(); // first: upfront costs change the deposit, which changes the rate
   syncRates();
   for (const name of FIELDS) {
     const c = control(name);
@@ -187,7 +200,7 @@ function explain(y1: YearResult, result: number, withTax: boolean): string {
 function render() {
   const loan = loanAmount(model(state));
   const lvr = lvrOf(state);
-  const upfront = state.stampDuty + state.conveyancing;
+  const upfront = state.stampDuty + state.conveyancing + state.registration;
   const { deposit, shortfall, spare } = cashSplit(state);
   $("loan-hint").textContent = shortfall > 0
     ? `Your cash is ${dollars(shortfall)} short of the ${dollars(upfront)} in upfront costs, so nothing is left for a deposit. Results assume you borrow the full price.`
@@ -369,23 +382,21 @@ form.addEventListener("input", (e) => {
     if (name === "repayment") state.preset = state.preset.replace(/:(pi|io)$/, `:${c.value}`);
   } else if (name === "location") {
     state.location = c.value as StateCode;
-    state.ownDuty = false;
+    state.ownDuty = state.ownRegistration = false;
   } else if (name === "stampDuty") {
     state.ownDuty = c.value.trim() !== "";
     state.stampDuty = parseMoney(c.value);
+  } else if (name === "registration") {
+    state.ownRegistration = c.value.trim() !== "";
+    state.registration = parseMoney(c.value);
   } else if (name === "taxRate") {
     state.taxRate = Number(c.value);
   } else {
     state[name] = "money" in c.dataset ? parseMoney(c.value) : readNumber(c as HTMLInputElement);
     if (name === "rate") state.preset = "custom";
   }
-  if (name === "price" || name === "location") syncDuty();
-  if (name === "stampDuty") {
-    const typed = c.value;
-    syncDuty();
-    c.value = typed; // don't refill the box while it is being edited
-  }
-  if (["preset", "rate", "repayment", "price", "deposit", "location", "stampDuty", "conveyancing"].includes(name)) syncRates();
+  if (["price", "location", "stampDuty", "registration"].includes(name)) syncUpfront();
+  if (["preset", "rate", "repayment", "price", "deposit", "location", "stampDuty", "conveyancing", "registration"].includes(name)) syncRates();
   update();
 });
 

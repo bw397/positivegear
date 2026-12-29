@@ -113,8 +113,19 @@
 
       <p class="fine">General estimates only, not financial or tax advice. The interest rate stays the same for the whole loan. Stamp duty is a one-off, so it counts towards the cash you need upfront but not the monthly or yearly result. Other buying costs, lenders mortgage insurance, depreciation and capital growth are not included. What you enter stays in this browser.</p>
     </div>
+
+    <section class="card" id="saved">
+      <h2>Saved properties</h2>
+      <form id="save-form" autocomplete="off">
+        <label class="field"><span>Name</span><input id="save-name" class="text" required maxlength="80" placeholder="e.g. 12 Smith St"></label>
+        <button>Save this property</button>
+      </form>
+      <p class="hint" id="saved-hint"></p>
+      <div class="scroll"><table id="saved-table"></table></div>
+    </section>
   </main>
 
+  <div id="toast" role="status" hidden></div>
   <a id="summary-bar" href="#results"></a>
   <script type="module" src="./src/main.ts"></script>
 </body>

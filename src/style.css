@@ -22,7 +22,7 @@ header p { margin: 4px 0 0; color: var(--muted); }
 h2 { margin: 0; font-size: 1.05rem; }
 main { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 24px; align-items: start; padding-bottom: 88px; }
 
-form, #results { display: grid; gap: 16px; min-width: 0; }
+#form, #results { display: grid; gap: 16px; min-width: 0; }
 fieldset, .card { margin: 0; min-width: 0; padding: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
 fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 legend { float: left; grid-column: 1 / -1; padding: 0; font-weight: 600; font-size: 1.05rem; }
@@ -38,7 +38,7 @@ input, select, button { font: inherit; color: inherit; }
 .input i { color: var(--muted); font-style: normal; white-space: nowrap; font-size: .875rem; }
 select { padding: 0 8px; text-overflow: ellipsis; }
 .cost-name { padding: 0 10px; }
-.input:focus-within, :is(select, .cost-name, button, a, summary, svg):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.input:focus-within, :is(select, .cost-name, .text, button, a, summary, svg):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 #costs { display: grid; gap: 14px; }
 .cost { display: grid; grid-template-columns: 1fr 124px 32px; gap: 6px; }
@@ -83,6 +83,21 @@ button:hover { background: var(--grid); }
 .tip { position: absolute; top: 28px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, .14); font-size: .8125rem; white-space: nowrap; pointer-events: none; }
 .tip strong { font-size: .9375rem; }
 
+#saved { grid-column: 1 / -1; }
+#save-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 12px 0; }
+#save-form .field { flex: 0 1 320px; }
+.text { width: 100%; height: 42px; padding: 0 10px; background: var(--surface); border: 1px solid var(--field); border-radius: 8px; font-size: 1rem; }
+#saved-table tbody tr { cursor: pointer; }
+#saved-table tbody tr:hover { background: var(--page); }
+#saved-table small { display: block; color: var(--muted); }
+#saved-table thead th { white-space: normal; }
+.open { min-height: 0; padding: 0; border: 0; color: var(--accent); font-weight: 600; text-align: left; overflow-wrap: anywhere; }
+.open:hover { background: none; text-decoration: underline; }
+#saved-table .remove { width: 40px; }
+#toast { position: fixed; bottom: calc(68px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; width: max-content; max-width: calc(100vw - 28px); padding: 10px 16px; background: var(--ink); color: var(--surface); border-radius: 10px; font-size: .9375rem; overflow-wrap: anywhere; z-index: 1; }
+#toast button { min-height: 32px; border-color: currentColor; }
+#toast button:hover { background: none; text-decoration: underline; }
+
 details { margin-top: 12px; }
 summary { cursor: pointer; color: var(--accent); }
 .columns { display: grid; gap: 8px; margin: 12px 0 16px; font-size: .875rem; }
@@ -103,4 +118,4 @@ thead th { color: var(--muted); font-size: .8125rem; font-weight: 500; }
   header, main { padding-inline: 14px; }
   #summary-bar { justify-content: space-between; column-gap: 12px; }
 }
-@media (max-width: 480px) { #years { font-size: .8125rem; } #years :is(th, td):not(:first-child) { padding-left: 8px; } .hero { font-size: 2.75rem; } .hero.second { line-height: 1.2; } #summary-bar { font-size: .8125rem; } #summary-bar strong { font-size: 1rem; } }
+@media (max-width: 480px) { #saved-table { font-size: .875rem; } #saved-table :is(th, td) { padding-left: 8px; } #saved-table th:first-child { width: 48%; padding-left: 0; } #saved-table td:last-child { padding-left: 0; } #saved-table .remove { width: 32px; } #saved-table :is(th, td):nth-child(4) { display: none; } #years { font-size: .8125rem; } #years :is(th, td):not(:first-child) { padding-left: 8px; } .hero { font-size: 2.75rem; } .hero.second { line-height: 1.2; } #summary-bar { font-size: .8125rem; } #summary-bar strong { font-size: 1rem; } }

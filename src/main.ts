@@ -4,7 +4,7 @@ import { DUTY_YEAR, STATES, stampDuty, type StateCode } from "./duty.ts";
 import { dollars, number, signed } from "./format.ts";
 import { choices, DEFAULT_CHOICE, type Bank, type Choice } from "./offers.ts";
 import data from "./rates.json";
-import { loadInputs, saveInputs } from "./store.ts";
+import { deleteSaved, listSaved, loadInputs, putSaved, savedKey, saveInputs, type SavedProperty } from "./store.ts";
 
 type State = Inputs & {
   preset: string;
@@ -20,7 +20,7 @@ const { rba } = data;
 const lvrOf = (s: Pick<Inputs, "price" | "deposit">) => (s.price > 0 ? (loanAmount(s) / s.price) * 100 : 0);
 
 /** Bank rates depend on the deposit, so this list is rebuilt whenever the loan-to-value ratio changes. */
-function rateChoices(): Choice[] {
+function rateChoices(state: State): Choice[] {
   const moved = rba.cashRateChange;
   const note = `Average for new investor loans in ${rba.month}, published by the RBA.` +
     (moved ? ` The cash rate has gone ${moved > 0 ? "up" : "down"} ${Math.abs(moved).toFixed(2)} points since then.` : "");
@@ -44,14 +44,15 @@ const example = (): State => ({
   termYears: 30, ioYears: 5, rentGrowth: 3, costGrowth: 3, taxRate: 0, propertyKind: "established",
 });
 
-async function load(): Promise<State> {
-  const state: State = { ...example(), ...await loadInputs() };
+/** Turn stored inputs back into a full state, filling in anything an older version didn't save. */
+function restore(inputs: unknown): State {
+  const state: State = { ...example(), ...structuredClone(inputs ?? {}) as object };
   if (!Array.isArray(state.costs)) state.costs = example().costs;
   if (!(state.location in STATES)) state.location = "nsw";
   return state;
 }
 
-let state = await load();
+let state = restore(await loadInputs());
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const form = $<HTMLFormElement>("form");
@@ -77,7 +78,7 @@ const FIELDS = ["price", "deposit", "weeklyRent", "rate", "repayment", "termYear
 
 /** Rebuild the rate list for the current deposit, and keep the chosen rate in step with it. */
 function syncRates() {
-  const list = rateChoices();
+  const list = rateChoices(state);
   const chosen = list.find((c) => c.id === state.preset);
   // If a bank has no rate at this deposit, remember the choice and keep the last rate:
   // the visitor may only be part way through typing.
@@ -259,6 +260,88 @@ function update() {
   render();
 }
 
+function open(next: State) {
+  state = next;
+  fillForm();
+  update();
+}
+
+let toastTimer = 0;
+function toast(message: string, undo?: () => void) {
+  const box = $("toast");
+  const hide = () => { box.hidden = true; };
+  box.replaceChildren(message, ...(undo ? [el("button", { type: "button", onclick: () => { hide(); undo(); } }, "Undo")] : []));
+  box.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(hide, 10_000);
+}
+
+const nameBox = $<HTMLInputElement>("save-name");
+
+/** Run a storage change, then redraw the list. Reports whether it worked. */
+async function change(work: Promise<void>): Promise<boolean> {
+  try {
+    await work;
+    await drawSaved();
+    return true;
+  } catch {
+    toast("This browser wouldn't save that. Private browsing or full storage can cause this.");
+    return false;
+  }
+}
+
+function openSaved(property: SavedProperty) {
+  const before = state;
+  const nameBefore = nameBox.value;
+  open(restore(property.inputs));
+  nameBox.value = property.name; // saving again updates the same entry
+  scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  toast(`Opened “${property.name}”.`, () => { open(before); nameBox.value = nameBefore; });
+}
+
+async function removeSaved(property: SavedProperty) {
+  if (await change(deleteSaved(property.name)))
+    toast(`Deleted “${property.name}”.`, () => void change(putSaved(property)));
+  nameBox.focus({ preventScroll: true });
+}
+
+async function drawSaved() {
+  const list = await listSaved();
+  $("saved-hint").textContent = list.length
+    ? "Select a property to open it above. Figures are for the first year, before tax, at today's rates."
+    : "Nothing saved yet. Name the property above to keep it and compare it with others.";
+  $("saved-table").replaceChildren(...(list.length ? [
+    el("thead", {}, el("tr", {}, ...["Property", "Gearing result a month", "Cash flow a month", "Positively geared", ""].map((h) => el("th", { scope: "col" }, h)))),
+    el("tbody", {}, ...list.map((property) => {
+      const s = restore(property.inputs);
+      s.rate = rateChoices(s).find((c) => c.id === s.preset)?.rate ?? s.rate;
+      const years = project(s);
+      const remove = el("button", { type: "button", className: "remove", ariaLabel: `Delete ${property.name}`, title: "Delete" }, "×");
+      remove.onclick = (e) => { e.stopPropagation(); void removeSaved(property); };
+      const row = el("tr", {},
+        el("th", { scope: "row" },
+          el("button", { type: "button", className: "open" }, property.name),
+          el("small", {}, `${dollars(s.price)}, ${dollars(s.weeklyRent)} a week`)),
+        el("td", {}, signed(years[0]!.net / 12)),
+        el("td", {}, signed(years[0]!.cashFlow / 12)),
+        el("td", {}, crossoverText(crossover(years.map((y) => y.net)))),
+        el("td", {}, remove));
+      row.onclick = () => openSaved(property);
+      return row;
+    })),
+  ] : []));
+}
+
+$("save-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = nameBox.value.trim();
+  if (!name) return;
+  const old = (await listSaved().catch(() => [])).find((p) => savedKey(p.name) === savedKey(name));
+  if (!await change(putSaved({ name, savedAt: Date.now(), inputs: structuredClone(state) }))) return;
+  if (old) toast(`Updated “${name}”.`, () => void change(putSaved(old)));
+  else toast(`Saved “${name}”.`);
+});
+
 form.addEventListener("submit", (e) => e.preventDefault());
 
 form.addEventListener("input", (e) => {
@@ -267,7 +350,7 @@ form.addEventListener("input", (e) => {
   if (!FIELDS.includes(name)) return; // cost rows handle themselves
   if (name === "preset") {
     state.preset = c.value;
-    const chosen = rateChoices().find((p) => p.id === c.value);
+    const chosen = rateChoices(state).find((p) => p.id === c.value);
     if (chosen) control("repayment").value = state.repayment = chosen.repayment;
   } else if (name === "repayment" || name === "propertyKind") {
     Object.assign(state, { [name]: c.value });
@@ -309,12 +392,14 @@ $("add-cost").onclick = () => {
   update();
   $("costs").querySelector<HTMLInputElement>(".cost:last-child .cost-name")!.focus();
 };
-$("reset").onclick = () => { state = example(); fillForm(); update(); };
+$("reset").onclick = () => { open(example()); nameBox.value = ""; };
 
 for (const input of form.querySelectorAll<HTMLInputElement>("[data-money]")) input.inputMode = "decimal";
 $("location").append(...Object.entries(STATES).map(([value, s]) => el("option", { value }, s.name)));
 fillForm();
 render();
+
+void drawSaved().catch(() => {});
 
 let lastWidth = 0;
 new ResizeObserver(([entry]) => {

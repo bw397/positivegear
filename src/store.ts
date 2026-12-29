@@ -17,9 +17,9 @@ function open(): Promise<IDBDatabase> {
   });
 }
 
-function read(from: IDBDatabase): Promise<unknown> {
+function read<T>(from: IDBDatabase, get: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
-    const request = from.transaction(STORE).objectStore(STORE).get(KEY);
+    const request = get(from.transaction(STORE).objectStore(STORE));
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
   });
@@ -38,7 +38,7 @@ export async function loadInputs(): Promise<object | null> {
   let saved: unknown;
   try {
     db = await open();
-    saved = await read(db);
+    saved = await read<unknown>(db, (s) => s.get(KEY));
     if (!saved && (saved = takeOld())) saveInputs(saved);
   } catch {
     saved ??= takeOld();
@@ -55,3 +55,30 @@ export function saveInputs(inputs: unknown) {
     tx.commit?.(); // write now, so a refresh straight after typing keeps the change
   } catch { /* connection closed by the browser: carry on unsaved */ }
 }
+
+export interface SavedProperty { name: string; savedAt: number; inputs: unknown }
+
+// Named entries sit beside the current inputs, one key each, so two open tabs can't overwrite each other's.
+const PREFIX = "saved:";
+export const savedKey = (name: string) => PREFIX + name.trim().toLowerCase();
+
+/** Saved properties, newest first. */
+export async function listSaved(): Promise<SavedProperty[]> {
+  if (!db) return [];
+  const all = await read<SavedProperty[]>(db, (s) => s.getAll(IDBKeyRange.bound(PREFIX, PREFIX + "\uffff")));
+  return all.sort((a, b) => b.savedAt - a.savedAt);
+}
+
+function write(change: (store: IDBObjectStore) => void): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (!db) return reject(new Error("Storage is not available"));
+    const tx = db.transaction(STORE, "readwrite");
+    change(tx.objectStore(STORE));
+    tx.oncomplete = () => resolve();
+    tx.onerror = tx.onabort = () => reject(tx.error);
+  });
+}
+
+/** Saves under the property's name, replacing any entry with the same name. */
+export const putSaved = (property: SavedProperty) => write((s) => s.put(property, savedKey(property.name)));
+export const deleteSaved = (name: string) => write((s) => s.delete(savedKey(name)));

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { breakEvenRent, crossover, monthlyRepayment, project, type Inputs } from "./calc.ts";
+import { breakEvenRent, crossover, monthlyRepayment, project, splitCash, type Inputs } from "./calc.ts";
 
 const base: Inputs = {
   price: 600_000, deposit: 120_000, weeklyRent: 600, vacancyWeeks: 2, managementPct: 7,
@@ -84,4 +84,10 @@ describe("crossover", () => {
     expect(crossover([-1, 1, 1, -1])).toEqual({ kind: "temporary", first: 2, last: 3 });
     expect(crossover([-1, -1])).toEqual({ kind: "never" });
   });
+});
+
+test("upfront costs come out of the cash before the deposit", () => {
+  expect(splitCash(155_000, 24_937, 650_000)).toEqual({ deposit: 130_063, shortfall: 0, spare: 0 });
+  expect(splitCash(20_000, 24_937, 650_000)).toEqual({ deposit: 0, shortfall: 4_937, spare: 0 });
+  expect(splitCash(700_000, 24_937, 650_000)).toEqual({ deposit: 650_000, shortfall: 0, spare: 25_063 });
 });

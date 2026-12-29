@@ -1,6 +1,6 @@
 # Positive Gear
 
-A calculator for potential Australian investment properties. Enter the price, deposit, rent, loan and running costs to see the monthly and yearly gain or loss, and the year the property becomes positively geared.
+A calculator for potential Australian investment properties. Enter the price, your total cash, rent, loan and running costs to see the monthly and yearly gain or loss, and the year the property becomes positively geared.
 
 It is a static site: TypeScript, bundled with Bun, no backend. Inputs are kept in the visitor's browser (IndexedDB), along with any properties they save by name.
 
@@ -27,8 +27,9 @@ The workflow also runs daily to pick up new rates. If a bank or the RBA can't be
 - **Cash flow** also subtracts loan principal.
 - Rent and costs grow once a year. The interest rate is constant for the whole loan.
 - **Tax** is optional and uses one marginal rate. Established homes follow the rules for purchases after 12 May 2026: losses carry forward instead of reducing tax on other income. Those rules start on 1 July 2027, but the model applies them from year one. Eligible new builds deduct losses immediately.
-- **Stamp duty** is estimated at investor rates for each state and territory (`src/duty.ts`, 2026-27 rates; review each July). It is a one-off, so it adds to the cash needed upfront and not to the yearly result.
-- Not included: other buying costs, lenders mortgage insurance, depreciation, capital growth and capital gains tax.
+- **Total cash** pays stamp duty, conveyancing and registration first. What is left is the deposit, and the loan covers the rest of the price.
+- **Stamp duty** is estimated at investor rates for each state and territory (`src/duty.ts`, 2026-27 rates; review each July).
+- Not included: inspections and loan fees, lenders mortgage insurance, depreciation, capital growth and capital gains tax.
 
 ## Where the rates come from
 

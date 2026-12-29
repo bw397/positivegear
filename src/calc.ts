@@ -53,6 +53,18 @@ export interface YearResult {
 
 export const loanAmount = (i: Pick<Inputs, "price" | "deposit">) => Math.max(0, i.price - i.deposit);
 
+/** Total cash pays the upfront costs first; what is left is the deposit. */
+export function splitCash(cash: number, upfrontCosts: number, price: number) {
+  const left = cash - upfrontCosts;
+  return {
+    deposit: Math.min(price, Math.max(0, left)),
+    /** Extra cash needed just to cover the upfront costs. */
+    shortfall: Math.max(0, -left),
+    /** Cash left after buying outright. */
+    spare: Math.max(0, left - price),
+  };
+}
+
 /** Level monthly repayment that clears `balance` over `months`. */
 export function monthlyRepayment(balance: number, annualRate: number, months: number): number {
   if (balance <= 0 || months <= 0) return 0;

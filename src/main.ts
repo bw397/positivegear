@@ -1,4 +1,4 @@
-import { breakEvenRent, crossover, loanAmount, project, type Cost, type Crossover, type Frequency, type Inputs, type Repayment, type YearResult } from "./calc.ts";
+import { breakEvenRent, crossover, loanAmount, project, splitCash, type Cost, type Crossover, type Frequency, type Inputs, type Repayment, type YearResult } from "./calc.ts";
 import { drawChart } from "./chart.ts";
 import { DUTY_YEAR, STATES, stampDuty, type StateCode } from "./duty.ts";
 import { dollars, number, signed } from "./format.ts";
@@ -7,6 +7,8 @@ import data from "./rates.json";
 import { deleteSaved, listSaved, loadInputs, putSaved, savedKey, saveInputs, type SavedProperty } from "./store.ts";
 
 type State = Inputs & {
+  // Note: here `deposit` is the visitor's total cash. model() works out the actual deposit.
+  conveyancing: number;
   preset: string;
   location: StateCode;
   stampDuty: number;
@@ -17,7 +19,10 @@ type State = Inputs & {
 const banks = data.banks as Bank[];
 const { rba } = data;
 
-const lvrOf = (s: Pick<Inputs, "price" | "deposit">) => (s.price > 0 ? (loanAmount(s) / s.price) * 100 : 0);
+const cashSplit = (s: State) => splitCash(s.deposit, s.stampDuty + s.conveyancing, s.price);
+/** What the calculator works on: the same inputs, with the deposit left after upfront costs. */
+const model = (s: State): Inputs => ({ ...s, deposit: cashSplit(s).deposit });
+const lvrOf = (s: State) => (s.price > 0 ? (loanAmount(model(s)) / s.price) * 100 : 0);
 
 /** Bank rates depend on the deposit, so this list is rebuilt whenever the loan-to-value ratio changes. */
 function rateChoices(state: State): Choice[] {
@@ -31,7 +36,7 @@ function rateChoices(state: State): Choice[] {
 }
 
 const example = (): State => ({
-  price: 650_000, deposit: 130_000, location: "nsw", stampDuty: 0, ownDuty: false, weeklyRent: 650, vacancyWeeks: 2, managementPct: 7,
+  price: 650_000, deposit: 155_000, conveyancing: 1500, location: "nsw", stampDuty: 0, ownDuty: false, weeklyRent: 650, vacancyWeeks: 2, managementPct: 7,
   costs: [
     { name: "Council rates", amount: 450, frequency: "quarter" },
     { name: "Water and utilities", amount: 250, frequency: "quarter" },
@@ -49,6 +54,7 @@ function restore(inputs: unknown): State {
   const state: State = { ...example(), ...structuredClone(inputs ?? {}) as object };
   if (!Array.isArray(state.costs)) state.costs = example().costs;
   if (!(state.location in STATES)) state.location = "nsw";
+  if (!state.ownDuty) state.stampDuty = stampDuty(state.location, state.price);
   return state;
 }
 
@@ -74,7 +80,7 @@ function readNumber(input: HTMLInputElement): number {
   return input.step === "1" ? Math.round(v) : v;
 }
 
-const FIELDS = ["price", "deposit", "weeklyRent", "rate", "repayment", "termYears", "ioYears", "vacancyWeeks", "managementPct", "rentGrowth", "costGrowth", "taxRate", "propertyKind", "preset", "location", "stampDuty"] as const;
+const FIELDS = ["price", "deposit", "weeklyRent", "rate", "repayment", "termYears", "ioYears", "vacancyWeeks", "managementPct", "rentGrowth", "costGrowth", "taxRate", "propertyKind", "preset", "location", "stampDuty", "conveyancing"] as const;
 
 /** Rebuild the rate list for the current deposit, and keep the chosen rate in step with it. */
 function syncRates() {
@@ -108,8 +114,8 @@ function syncDuty() {
 }
 
 function fillForm() {
+  syncDuty(); // first: duty changes the deposit, which changes the rate
   syncRates();
-  syncDuty();
   for (const name of FIELDS) {
     const c = control(name);
     const v = state[name];
@@ -179,16 +185,21 @@ function explain(y1: YearResult, result: number, withTax: boolean): string {
 }
 
 function render() {
-  const loan = loanAmount(state);
+  const loan = loanAmount(model(state));
   const lvr = lvrOf(state);
-  $("loan-hint").textContent = `You would borrow ${dollars(loan)}, which is ${lvr.toFixed(0)}% of the price.` +
-    (lvr > 80 ? " Above 80%, lenders usually charge mortgage insurance, which is not included here." : "");
+  const upfront = state.stampDuty + state.conveyancing;
+  const { deposit, shortfall, spare } = cashSplit(state);
+  $("loan-hint").textContent = shortfall > 0
+    ? `Your cash is ${dollars(shortfall)} short of the ${dollars(upfront)} in upfront costs, so nothing is left for a deposit. Results assume you borrow the full price.`
+    : `After ${dollars(upfront)} in upfront costs, ${dollars(deposit)} goes to the deposit. You would borrow ${dollars(loan)}, which is ${Number(lvr.toFixed(1))}% of the price.` +
+      (spare > 0 ? ` You would have ${dollars(spare)} left over.` : "") +
+      (lvr > 80 ? " Above 80%, lenders usually charge mortgage insurance, which is not included here." : "");
   $("io-field").hidden = state.repayment !== "io";
   $("tax-hint").textContent = state.propertyKind === "new"
     ? "Eligible new builds can still deduct a rental loss from your other income. Rates include the 2% Medicare levy."
     : "For established homes bought after 12 May 2026, rental losses can't be deducted from wages from 1 July 2027. This estimate applies that from the start: losses carry forward and reduce tax on later rental profit. Rates include the 2% Medicare levy.";
 
-  const years = project(state);
+  const years = project(model(state));
   const y1 = years[0]!;
   const net = crossover(years.map((y) => y.net));
   const cash = crossover(years.map((y) => y.cashFlow));
@@ -209,11 +220,11 @@ function render() {
   $("cash-label").textContent = `Your cash after loan principal${withTax ? " and tax" : ""}`;
   $("explain").textContent = explain(y1, result, withTax);
 
-  const rent = breakEvenRent(state, "net");
-  const cashRent = breakEvenRent(state, "cashFlow");
+  const rent = breakEvenRent(model(state), "net");
+  const cashRent = breakEvenRent(model(state), "cashFlow");
   const tiles: [string, string][] = [
-    ["Cash needed upfront", dollars(Math.min(state.deposit, state.price) + state.stampDuty)],
-    ["Including stamp duty of", dollars(state.stampDuty)],
+    shortfall > 0 ? ["Cash short by", dollars(shortfall)] : ["Deposit after upfront costs", dollars(deposit)],
+    ["Upfront costs", dollars(upfront)],
     ["Becomes positively geared", crossoverText(net)],
     ["Becomes cash flow positive", crossoverText(cash)],
     ["Rent needed to be positively geared", rent === null ? "Not possible" : `${dollars(Math.ceil(rent))} a week`],
@@ -315,7 +326,7 @@ async function drawSaved() {
     el("tbody", {}, ...list.map((property) => {
       const s = restore(property.inputs);
       s.rate = rateChoices(s).find((c) => c.id === s.preset)?.rate ?? s.rate;
-      const years = project(s);
+      const years = project(model(s));
       const remove = el("button", { type: "button", className: "remove", ariaLabel: `Delete ${property.name}`, title: "Delete" }, "×");
       remove.onclick = (e) => { e.stopPropagation(); void removeSaved(property); };
       const row = el("tr", {},
@@ -368,13 +379,13 @@ form.addEventListener("input", (e) => {
     state[name] = "money" in c.dataset ? parseMoney(c.value) : readNumber(c as HTMLInputElement);
     if (name === "rate") state.preset = "custom";
   }
-  if (["preset", "rate", "repayment", "price", "deposit"].includes(name)) syncRates();
   if (name === "price" || name === "location") syncDuty();
   if (name === "stampDuty") {
     const typed = c.value;
     syncDuty();
     c.value = typed; // don't refill the box while it is being edited
   }
+  if (["preset", "rate", "repayment", "price", "deposit", "location", "stampDuty", "conveyancing"].includes(name)) syncRates();
   update();
 });
 

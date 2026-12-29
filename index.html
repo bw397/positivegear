@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Positive Gear: investment property calculator</title>
+  <meta name="description" content="Check whether an Australian investment property makes or loses money each month, and when it becomes positively geared.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23257de0'/%3E%3Cpath d='M7 22 14 17 18 19 25 9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <header>
+    <h1>Positive Gear</h1>
+    <p>See what an Australian investment property would make or cost you, and when it becomes positively geared.</p>
+  </header>
+
+  <main>
+    <form id="form" autocomplete="off">
+      <fieldset>
+        <legend>Purchase</legend>
+        <label class="field"><span>Purchase price</span><span class="input"><i>$</i><input name="price" data-money></span></label>
+        <label class="field"><span>Deposit</span><span class="input"><i>$</i><input name="deposit" data-money></span></label>
+        <p class="hint" id="loan-hint"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Loan</legend>
+        <label class="field wide"><span>Mortgage rate</span><select name="preset" id="preset"></select></label>
+        <label class="field wide"><span>Repayments</span><select name="repayment"><option value="pi">Principal and interest</option><option value="io">Interest only first</option></select></label>
+        <label class="field"><span>Interest rate</span><span class="input"><input name="rate" type="number" min="0" max="25" step="0.01" inputmode="decimal"><i>%</i></span></label>
+        <label class="field"><span>Loan term</span><span class="input"><input name="termYears" type="number" min="1" max="40" step="1" inputmode="numeric"><i>years</i></span></label>
+        <label class="field" id="io-field"><span>Interest-only period</span><span class="input"><input name="ioYears" type="number" min="1" max="15" step="1" inputmode="numeric"><i>years</i></span></label>
+        <p class="hint" id="rate-hint"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Rent</legend>
+        <label class="field"><span>Weekly rent</span><span class="input"><i>$</i><input name="weeklyRent" data-money></span></label>
+        <label class="field"><span>Vacant each year</span><span class="input"><input name="vacancyWeeks" type="number" min="0" max="52" step="0.5" inputmode="decimal"><i>weeks</i></span></label>
+        <label class="field"><span>Property management</span><span class="input"><input name="managementPct" type="number" min="0" max="100" step="0.1" inputmode="decimal"><i>% of rent</i></span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Running costs</legend>
+        <div id="costs"></div>
+        <button type="button" id="add-cost">Add another cost</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Growth</legend>
+        <label class="field"><span>Rent growth</span><span class="input"><input name="rentGrowth" type="number" min="-10" max="20" step="0.1" inputmode="decimal"><i>% a year</i></span></label>
+        <label class="field"><span>Cost growth</span><span class="input"><input name="costGrowth" type="number" min="-10" max="20" step="0.1" inputmode="decimal"><i>% a year</i></span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tax estimate</legend>
+        <label class="field wide"><span>Your taxable income</span><select name="taxRate">
+          <option value="0">Leave tax out</option>
+          <option value="17">$18,201 to $45,000 (17%)</option>
+          <option value="32">$45,001 to $135,000 (32%)</option>
+          <option value="39">$135,001 to $190,000 (39%)</option>
+          <option value="47">Over $190,000 (47%)</option>
+        </select></label>
+        <label class="field wide"><span>Property type</span><select name="propertyKind"><option value="established">Established home</option><option value="new">Eligible new build</option></select></label>
+        <p class="hint" id="tax-hint"></p>
+      </fieldset>
+
+      <button type="button" id="reset">Reset to example</button>
+    </form>
+
+    <div id="results">
+      <section class="card headline" aria-live="polite">
+        <h2 id="hero-label"></h2>
+        <p class="hero"><span id="hero-month"></span> <small>a month</small></p>
+        <p class="hero-sub" id="hero-year"></p>
+        <dl class="tiles" id="tiles"></dl>
+      </section>
+
+      <section class="card">
+        <h2>When it becomes positively geared</h2>
+        <p id="chart-summary"></p>
+        <div class="legend" aria-hidden="true">
+          <span><i class="key s1"></i>Gearing result (rent less costs and interest)</span>
+          <span><i class="key s2"></i>Cash flow (also less principal)</span>
+        </div>
+        <div id="chart"></div>
+        <details>
+          <summary>Show every year as a table</summary>
+          <div class="scroll"><table id="years"></table></div>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>First year breakdown</h2>
+        <div class="scroll"><table id="breakdown"></table></div>
+      </section>
+
+      <p class="fine">General estimates only, not financial or tax advice. The interest rate stays the same for the whole loan. Stamp duty, other buying costs, lenders mortgage insurance, depreciation and capital growth are not included. What you enter stays in this browser.</p>
+    </div>
+  </main>
+
+  <a id="mobile-bar" href="#results"></a>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

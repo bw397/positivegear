@@ -1,0 +1,37 @@
+{
+  "month": "October 2026",
+  "cashRate": 4.85,
+  "cashRateChange": 0.25,
+  "presets": [
+    {
+      "id": "pi",
+      "label": "average, principal + interest",
+      "rate": 6.5,
+      "repayment": "pi"
+    },
+    {
+      "id": "io",
+      "label": "average, interest only",
+      "rate": 6.7,
+      "repayment": "io"
+    },
+    {
+      "id": "variable",
+      "label": "average variable",
+      "rate": 6.6,
+      "repayment": "pi"
+    },
+    {
+      "id": "fixed-short",
+      "label": "average fixed, up to 3 years",
+      "rate": 6.7,
+      "repayment": "pi"
+    },
+    {
+      "id": "fixed-long",
+      "label": "average fixed, over 3 years",
+      "rate": 7.7,
+      "repayment": "pi"
+    }
+  ]
+}

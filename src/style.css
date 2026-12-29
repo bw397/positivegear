@@ -85,11 +85,15 @@ button:hover { background: var(--grid); }
 
 details { margin-top: 12px; }
 summary { cursor: pointer; color: var(--accent); }
+.columns { display: grid; gap: 8px; margin: 12px 0 16px; font-size: .875rem; }
+.columns dt { font-weight: 600; }
+.columns dd { margin: 0; color: var(--muted); }
 .scroll { overflow-x: auto; margin-top: 8px; }
 table { width: 100%; border-collapse: collapse; font-size: .9375rem; font-variant-numeric: tabular-nums; }
 th, td { padding: 7px 0 7px 14px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--grid); }
 th:first-child { padding-left: 0; text-align: left; font-weight: 400; white-space: normal; overflow-wrap: anywhere; }
 thead th { color: var(--muted); font-size: .8125rem; font-weight: 500; }
+#years th { white-space: nowrap; overflow-wrap: normal; }
 .total > * { font-weight: 650 !important; }
 #summary-bar { position: fixed; inset: auto 0 0; display: flex; justify-content: center; align-items: center; gap: 12px 40px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--border); color: inherit; text-decoration: none; font-size: .875rem; }
 #summary-bar strong { font-size: 1.1rem; white-space: nowrap; }
@@ -99,4 +103,4 @@ thead th { color: var(--muted); font-size: .8125rem; font-weight: 500; }
   header, main { padding-inline: 14px; }
   #summary-bar { justify-content: space-between; column-gap: 12px; }
 }
-@media (max-width: 480px) { .hero { font-size: 2.75rem; } .hero.second { line-height: 1.2; } #summary-bar { font-size: .8125rem; } #summary-bar strong { font-size: 1rem; } }
+@media (max-width: 480px) { #years { font-size: .8125rem; } #years :is(th, td):not(:first-child) { padding-left: 8px; } .hero { font-size: 2.75rem; } .hero.second { line-height: 1.2; } #summary-bar { font-size: .8125rem; } #summary-bar strong { font-size: 1rem; } }

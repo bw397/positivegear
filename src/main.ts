@@ -241,6 +241,15 @@ function render() {
     ...(withTax ? [line(y1.tax > 0 ? "Tax refund" : "Tax payable", y1.tax), line("Cash flow after tax", y1.afterTax, true)] : []),
   ]);
 
+  const columns: [string, string][] = [
+    ["Gearing result", "Rent less running costs and interest. Zero or above means positively geared."],
+    ["Cash flow", "The gearing result less loan principal. This is the money going in or out of your pocket before tax."],
+    ...(withTax ? [["After tax", state.propertyKind === "new"
+      ? "Cash flow plus a tax refund, or less a tax bill. Tax is worked out on the gearing result, because principal can't be claimed. So you can owe tax and still be putting in cash."
+      : "Cash flow less any tax bill. Tax is worked out on the gearing result, because principal can't be claimed. So you can owe tax and still be putting in cash. A loss gives no refund, but carries forward to reduce tax on later rental profit."] as [string, string]] : []),
+    ["Loan left", "What you still owe at the end of that year."],
+  ];
+  $("columns").replaceChildren(...columns.map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, v))));
   table($("years"), ["Year", "Gearing result", "Cash flow", ...(withTax ? ["After tax"] : []), "Loan left"],
     years.map((y) => ({ cells: [number(y.year), signed(y.net), signed(y.cashFlow), ...(withTax ? [signed(y.afterTax)] : []), dollars(y.loanBalance)] })));
 }

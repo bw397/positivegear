@@ -76,7 +76,5 @@ export async function fetchOffers(api: string): Promise<Offer[]> {
   const details: Product[] = [];
   for (let i = 0; i < loans.length; i += 4) // a few at a time, to be polite
     details.push(...await Promise.all(loans.slice(i, i + 4).map((p) => getJson(`${api}/banking/products/${encodeURIComponent(p.productId)}`, "7"))));
-  const offers = investorOffers(details);
-  if (!offers.some((o) => o.fixedYears === null && o.repayment === "pi")) throw new Error("no variable investor rates found");
-  return offers;
+  return investorOffers(details);
 }

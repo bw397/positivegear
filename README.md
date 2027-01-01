@@ -19,7 +19,7 @@ bun run rates      # refreshes src/rates.json from the banks and the RBA
 
 In the repository's **Settings > Pages**, set **Source** to **GitHub Actions**. Every push to `main` then tests, builds and deploys the site.
 
-The workflow also runs daily to pick up new rates. If a bank or the RBA can't be reached, it uses that source's figures from the committed `src/rates.json`, with their original date. GitHub pauses scheduled workflows after 60 days without repository activity; re-enable them in the Actions tab.
+The workflow also runs daily to pick up new rates. Each source gets three tries. If one still fails, or a bank returns a suspiciously short list, the site keeps that source's most recent good figures and their date, from the live site's `rates.json` or the committed `src/rates.json`, whichever is newer. GitHub pauses scheduled workflows after 60 days without repository activity; re-enable them in the Actions tab.
 
 ## How it calculates
 

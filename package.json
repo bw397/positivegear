@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "bun ./index.html",
-    "build": "rm -rf dist && bun build ./index.html --outdir=dist --minify --public-path=./",
+    "build": "rm -rf dist && bun build ./index.html --outdir=dist --minify --public-path=./ && cp src/rates.json dist/rates.json",
     "rates": "bun scripts/update-rates.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit"

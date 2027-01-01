@@ -1,4 +1,4 @@
-import { breakEvenRent, crossover, loanAmount, project, splitCash, type Cost, type Crossover, type Frequency, type Inputs, type Repayment, type YearResult } from "./calc.ts";
+import { breakEvenRent, crossover, loanAmount, lossDeductible, project, splitCash, type Cost, type Crossover, type Frequency, type Inputs, type Repayment, type YearResult } from "./calc.ts";
 import { drawChart } from "./chart.ts";
 import { DUTY_YEAR, STATES, stampDuty, type StateCode } from "./duty.ts";
 import { dollars, number, signed } from "./format.ts";
@@ -50,7 +50,7 @@ const example = (): State => ({
     { name: "Land tax", amount: 0, frequency: "year" },
   ],
   preset: DEFAULT_CHOICE, rate: rba.presets[0]!.rate, repayment: "pi",
-  termYears: 30, ioYears: 5, rentGrowth: 3, costGrowth: 3, taxRate: 0, propertyKind: "established",
+  termYears: 30, ioYears: 5, rentGrowth: 3, costGrowth: 3, taxRate: 0, propertyKind: "established", gearingRestored: false,
 });
 
 /** Refresh the upfront costs the visitor hasn't typed in themselves. */
@@ -126,7 +126,10 @@ function syncUpfront() {
     : `Registration is estimated from ${DUTY_YEAR} government fees for the transfer and one mortgage in ${name}.`;
 }
 
+const restoredBox = () => control("gearingRestored") as HTMLInputElement;
+
 function fillForm() {
+  restoredBox().checked = state.gearingRestored;
   syncUpfront(); // first: upfront costs change the deposit, which changes the rate
   syncRates();
   for (const name of FIELDS) {
@@ -184,12 +187,12 @@ function gearingSentence(net: Crossover, cash: Crossover, term: number): string 
 }
 
 /** Say why the two headline figures differ, so a positively geared loss-in-pocket isn't a puzzle. */
-function explain(y1: YearResult, result: number, withTax: boolean): string {
+function explain(y1: YearResult, result: number, withTax: boolean, assumed: boolean): string {
   const month = (v: number) => dollars(Math.abs(v) / 12);
   const principal = Math.round(y1.principal) > 0
     ? ` Your repayments also include ${month(y1.principal)} a month of principal, which pays down the loan.` : "";
   const tax = withTax && Math.round(y1.tax) !== 0
-    ? ` Tax ${y1.tax > 0 ? "gives back" : "takes"} about ${month(y1.tax)} a month.` : "";
+    ? ` Tax ${y1.tax > 0 ? "gives back" : "takes"} about ${month(y1.tax)} a month${assumed && y1.tax > 0 ? ", assuming negative gearing is restored" : ""}.` : "";
   const start = Math.round(y1.net) >= 0
     ? "The rent covers your running costs and interest."
     : `The rent falls ${month(y1.net)} a month short of your running costs and interest.`;
@@ -208,9 +211,13 @@ function render() {
       (spare > 0 ? ` You would have ${dollars(spare)} left over.` : "") +
       (lvr > 80 ? " Above 80%, lenders usually charge mortgage insurance, which is not included here." : "");
   $("io-field").hidden = state.repayment !== "io";
-  $("tax-hint").textContent = state.propertyKind === "new"
-    ? "Eligible new builds can still deduct a rental loss from your other income. Rates include the 2% Medicare levy."
-    : "For established homes bought after 12 May 2026, rental losses can't be deducted from wages from 1 July 2027. This estimate applies that from the start: losses carry forward and reduce tax on later rental profit. Rates include the 2% Medicare levy.";
+  $("restored-field").hidden = state.propertyKind === "new"; // new builds can already deduct losses
+  $("tax-hint").textContent = (state.propertyKind === "new"
+    ? "Eligible new builds can still deduct a rental loss from your other income."
+    : state.gearingRestored
+      ? "What if: a future government lets established homes deduct rental losses from wages again. This is not current law. It applies from the first year."
+      : "For established homes bought after 12 May 2026, rental losses can't be deducted from wages from 1 July 2027. This estimate applies that from the start: losses carry forward and reduce tax on later rental profit.") +
+    (state.taxRate > 0 ? " Rates include the 2% Medicare levy." : " Choose your taxable income to see the effect.");
 
   const years = project(model(state));
   const y1 = years[0]!;
@@ -231,7 +238,7 @@ function render() {
   figure("net", y1.net);
   figure("cash", result);
   $("cash-label").textContent = `Your cash after loan principal${withTax ? " and tax" : ""}`;
-  $("explain").textContent = explain(y1, result, withTax);
+  $("explain").textContent = explain(y1, result, withTax, state.propertyKind === "established" && state.gearingRestored);
 
   const rent = breakEvenRent(model(state), "net");
   const cashRent = breakEvenRent(model(state), "cashFlow");
@@ -269,7 +276,7 @@ function render() {
   const columns: [string, string][] = [
     ["Gearing result", "Rent less running costs and interest. Zero or above means positively geared."],
     ["Cash flow", "The gearing result less loan principal. This is the money going in or out of your pocket before tax."],
-    ...(withTax ? [["After tax", state.propertyKind === "new"
+    ...(withTax ? [["After tax", lossDeductible(state)
       ? "Cash flow plus a tax refund, or less a tax bill. Tax is worked out on the gearing result, because principal can't be claimed. So you can owe tax and still be putting in cash."
       : "Cash flow less any tax bill. Tax is worked out on the gearing result, because principal can't be claimed. So you can owe tax and still be putting in cash. A loss gives no refund, but carries forward to reduce tax on later rental profit."] as [string, string]] : []),
     ["Loan left", "What you still owe at the end of that year."],
@@ -370,6 +377,10 @@ form.addEventListener("submit", (e) => e.preventDefault());
 
 form.addEventListener("input", (e) => {
   const c = e.target as HTMLInputElement | HTMLSelectElement;
+  if (c === restoredBox()) {
+    state.gearingRestored = restoredBox().checked;
+    return update();
+  }
   const name = c.name as (typeof FIELDS)[number];
   if (!FIELDS.includes(name)) return; // cost rows handle themselves
   if (name === "preset") {

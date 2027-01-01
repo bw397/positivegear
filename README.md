@@ -26,7 +26,7 @@ The workflow also runs daily to pick up new rates. If a bank or the RBA can't be
 - **Gearing result** is rent less vacancy, running costs and interest. Zero or above means positively geared.
 - **Cash flow** also subtracts loan principal.
 - Rent and costs grow once a year. The interest rate is constant for the whole loan.
-- **Tax** is optional and uses one marginal rate. Established homes follow the rules for purchases after 12 May 2026: losses carry forward instead of reducing tax on other income. Those rules start on 1 July 2027, but the model applies them from year one. Eligible new builds deduct losses immediately.
+- **Tax** is optional and uses one marginal rate. Established homes follow the rules for purchases after 12 May 2026: losses carry forward instead of reducing tax on other income. Those rules start on 1 July 2027, but the model applies them from year one. Eligible new builds deduct losses immediately. An option, off by default, assumes a future government restores negative gearing for established homes.
 - **Total cash** pays stamp duty, conveyancing and registration first. What is left is the deposit, and the loan covers the rest of the price.
 - **Stamp duty** is estimated at investor rates for each state and territory (`src/duty.ts`, 2026-27 rates; review each July).
 - **Registration fees** are each registry's 2026-27 fees for the transfer and one mortgage (`src/registration.ts`; review each July). Conveyancing is a separate field, $1,500 unless changed.

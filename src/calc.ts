@@ -29,7 +29,12 @@ export interface Inputs {
   /** Marginal tax rate including Medicare levy. 0 leaves tax out. */
   taxRate: number;
   propertyKind: PropertyKind;
+  /** What-if: established homes can deduct rental losses from other income again. */
+  gearingRestored: boolean;
 }
+
+/** Can a rental loss reduce tax on other income in the year it happens? */
+export const lossDeductible = (i: Pick<Inputs, "propertyKind" | "gearingRestored">) => i.propertyKind === "new" || i.gearingRestored;
 
 export interface YearResult {
   year: number;
@@ -106,9 +111,9 @@ export function project(i: Inputs): YearResult[] {
     const cashFlow = net - principal;
 
     // New builds can offset a rental loss against other income. For an established property
-    // the loss is quarantined: it carries forward and reduces later taxable rental profit.
+    // (unless the restored what-if is on) the loss is quarantined: it carries forward and reduces later taxable rental profit.
     let taxable = net;
-    if (i.propertyKind === "established") {
+    if (!lossDeductible(i)) {
       if (net < 0) {
         carriedLoss -= net;
         taxable = 0;

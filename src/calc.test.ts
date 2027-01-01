@@ -8,7 +8,7 @@ const base: Inputs = {
     { name: "Insurance", amount: 1800, frequency: "year" },
   ],
   rate: 6, repayment: "pi", termYears: 30, ioYears: 5,
-  rentGrowth: 3, costGrowth: 3, taxRate: 0, propertyKind: "established",
+  rentGrowth: 3, costGrowth: 3, taxRate: 0, propertyKind: "established", gearingRestored: false,
 };
 
 describe("loan", () => {
@@ -63,6 +63,11 @@ describe("tax", () => {
   const io = { ...base, repayment: "io", taxRate: 39 } as const;
   test("new builds deduct the loss from other income", () => {
     expect(project({ ...io, propertyKind: "new" })[0]!.tax).toBeCloseTo(4700 * 0.39, 6);
+  });
+  test("restoring negative gearing treats an established home like a new build", () => {
+    const restored = project({ ...io, gearingRestored: true });
+    expect(restored[0]!.tax).toBeCloseTo(4700 * 0.39, 6);
+    expect(restored).toEqual(project({ ...io, propertyKind: "new" }));
   });
   test("established losses give no refund and shelter later profits", () => {
     const years = project(io);
